@@ -1,0 +1,2504 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大一期末复习资料 & 练习题 — 贵州大学</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1c1a1f;
+  --ink-light: #4a4556;
+  --paper: #faf7f2;
+  --paper-warm: #f3efe8;
+  --indigo: #2c3e6b;
+  --indigo-deep: #1a2744;
+  --indigo-light: #4a6491;
+  --vermillion: #c44536;
+  --vermillion-soft: #e8917e;
+  --gold: #b8954e;
+  --gold-light: #dcc89b;
+  --jade: #5b8c5a;
+  --border: #e0d9ce;
+  --border-light: #ede7db;
+  --shadow-sm: 0 2px 8px rgba(28, 26, 31, 0.06);
+  --shadow-md: 0 4px 16px rgba(28, 26, 31, 0.10);
+  --shadow-lg: 0 8px 32px rgba(28, 26, 31, 0.14);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 17px;
+}
+
+body {
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.85;
+  color: var(--ink);
+  background: var(--paper);
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(184, 149, 78, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 100%, rgba(44, 62, 107, 0.04) 0%, transparent 60%);
+}
+
+/* ── Layout ── */
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── Sidebar ── */
+.sidebar {
+  width: 300px;
+  background: linear-gradient(175deg, var(--indigo-deep) 0%, #212d4a 40%, var(--indigo) 100%);
+  color: #fff;
+  position: fixed;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 100;
+  box-shadow: 4px 0 24px rgba(26, 39, 68, 0.25);
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 50% 10%, rgba(255,255,255,0.04) 0%, transparent 50%),
+    radial-gradient(circle at 80% 90%, rgba(184,149,78,0.12) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+.sidebar-header {
+  padding: 32px 24px 20px;
+  position: relative;
+  z-index: 1;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar-header .icon-row {
+  font-size: 28px;
+  margin-bottom: 10px;
+  letter-spacing: 4px;
+  opacity: 0.9;
+}
+
+.sidebar-header h1 {
+  font-family: "Noto Serif SC", serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+}
+
+.sidebar-header .subtitle {
+  font-size: 12px;
+  opacity: 0.55;
+  margin-top: 6px;
+  letter-spacing: 0.06em;
+  font-weight: 300;
+}
+
+/* ── Progress bar (sidebar) ── */
+.sidebar-progress {
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  position: relative;
+  z-index: 1;
+}
+
+.sidebar-progress .progress-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(255,255,255,0.7);
+}
+
+.sidebar-progress .progress-label .pct {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+.sidebar-progress .progress-track {
+  height: 6px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.sidebar-progress .progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--vermillion-soft), var(--gold-light));
+  border-radius: 3px;
+  width: 0%;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar-progress .progress-reset {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.35);
+  cursor: pointer;
+  transition: color var(--transition);
+  letter-spacing: 0.04em;
+}
+
+.sidebar-progress .progress-reset:hover {
+  color: rgba(255,255,255,0.7);
+}
+
+/* ── Progress checkpoint badge ── */
+.checkpoint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all var(--transition);
+  flex-shrink: 0;
+  margin-left: 8px;
+  vertical-align: middle;
+  background: #fff;
+  color: transparent;
+  user-select: none;
+}
+
+.checkpoint.done {
+  background: var(--jade);
+  border-color: var(--jade);
+  color: #fff;
+}
+
+.checkpoint:hover {
+  border-color: var(--jade);
+  transform: scale(1.15);
+}
+
+/* Reset checkpoint button */
+.reset-all-btn {
+  display: inline-block;
+  margin: 0 0 24px 0;
+  font-size: 13px;
+  color: var(--ink-light);
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--border);
+  transition: all var(--transition);
+}
+
+.reset-all-btn:hover { color: var(--vermillion); text-decoration-color: var(--vermillion); }
+
+.sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 16px 30px;
+  position: relative;
+  z-index: 1;
+}
+
+.sidebar-nav::-webkit-scrollbar { width: 4px; }
+.sidebar-nav::-webkit-scrollbar-track { background: transparent; }
+.sidebar-nav::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+
+.sidebar-nav .nav-section {
+  margin-bottom: 6px;
+}
+
+.sidebar-nav .nav-section > a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255,255,255,0.9);
+  text-decoration: none;
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: all var(--transition);
+  position: relative;
+}
+
+.sidebar-nav .nav-section > a:hover {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  padding-left: 20px;
+}
+
+.sidebar-nav .nav-section > a .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+  transition: all var(--transition);
+}
+
+.sidebar-nav .nav-section > a:hover .dot {
+  background: var(--gold-light);
+  box-shadow: 0 0 8px rgba(184,149,78,0.5);
+}
+
+.sidebar-nav .nav-section > a.quiz-link .dot {
+  background: var(--vermillion-soft);
+}
+
+.sidebar-nav .sub-nav {
+  margin-left: 20px;
+  padding: 2px 0 2px 12px;
+  border-left: 1px solid rgba(255,255,255,0.12);
+}
+
+.sidebar-nav .sub-nav a {
+  display: block;
+  color: rgba(255,255,255,0.65);
+  text-decoration: none;
+  padding: 5px 10px;
+  font-size: 12.5px;
+  border-radius: 5px;
+  transition: all var(--transition);
+}
+
+.sidebar-nav .sub-nav a:hover {
+  color: #fff;
+  background: rgba(255,255,255,0.06);
+  padding-left: 14px;
+}
+
+/* ── Main Content ── */
+.main-content {
+  margin-left: 300px;
+  flex: 1;
+  padding: 56px 64px 80px;
+  max-width: 960px;
+}
+
+.page-header {
+  margin-bottom: 56px;
+  position: relative;
+}
+
+.page-header .eyebrow {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--indigo-light);
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.page-header h1 {
+  font-family: "Noto Serif SC", serif;
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  margin-bottom: 12px;
+}
+
+.page-header h1 .accent {
+  color: var(--vermillion);
+  position: relative;
+}
+
+.page-header .meta {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--ink-light);
+  margin-top: 8px;
+}
+
+.page-header .meta .tag {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.tag-math { background: rgba(44,62,107,0.08); color: var(--indigo); }
+.tag-physics { background: rgba(91,140,90,0.08); color: var(--jade); }
+.tag-plan { background: rgba(196,69,54,0.08); color: var(--vermillion); }
+.tag-quiz { background: rgba(184,149,78,0.12); color: var(--gold); }
+
+/* Divider */
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 48px 0 40px;
+  color: var(--gold);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+}
+
+.section-divider::before,
+.section-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.section-divider::before { background: linear-gradient(to left, var(--border), transparent); }
+.section-divider::after { background: linear-gradient(to right, var(--border), transparent); }
+
+/* ── Section headings ── */
+.section-heading {
+  margin: 56px 0 28px;
+  position: relative;
+}
+
+.section-heading .section-number {
+  font-family: "JetBrains Mono", "Consolas", monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--indigo-light);
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+
+.section-heading h2 {
+  font-family: "Noto Serif SC", serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+  position: relative;
+  display: inline-block;
+}
+
+.section-heading h2::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 50%;
+  height: 3px;
+  background: linear-gradient(to right, var(--vermillion), transparent);
+  border-radius: 2px;
+}
+
+.sub-heading {
+  margin: 36px 0 18px;
+}
+
+.sub-heading h3 {
+  font-family: "Noto Serif SC", serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--indigo);
+  letter-spacing: 0.02em;
+}
+
+.sub-sub-heading {
+  margin: 24px 0 12px;
+}
+
+.sub-sub-heading h4 {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink-light);
+  letter-spacing: 0.02em;
+  padding-left: 14px;
+  border-left: 3px solid var(--gold);
+}
+
+/* ── Cards ── */
+.card {
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 28px 32px;
+  margin: 20px 0;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover { box-shadow: var(--shadow-md); }
+
+.card.accent-indigo { border-left: 4px solid var(--indigo); }
+.card.accent-vermillion { border-left: 4px solid var(--vermillion); }
+.card.accent-gold { border-left: 4px solid var(--gold); }
+.card.accent-jade { border-left: 4px solid var(--jade); }
+
+.card .card-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.card.accent-indigo .card-label { color: var(--indigo-light); }
+.card.accent-vermillion .card-label { color: var(--vermillion); }
+.card.accent-gold .card-label { color: var(--gold); }
+.card.accent-jade .card-label { color: var(--jade); }
+
+/* ── Formula blocks ── */
+.formula-block {
+  background: linear-gradient(135deg, #faf9f6 0%, #f5f2ec 100%);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 22px 28px;
+  margin: 18px 0;
+  font-family: "JetBrains Mono", "Consolas", "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--ink);
+  overflow-x: auto;
+  position: relative;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.03);
+}
+
+.formula-block::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(to bottom, var(--indigo-light), var(--indigo));
+  border-radius: 4px 0 0 4px;
+}
+
+.formula-block .highlight {
+  color: var(--vermillion);
+  font-weight: 600;
+}
+
+.formula-block .comment {
+  color: var(--jade);
+  font-style: italic;
+}
+
+/* ── Emphasis text ── */
+strong {
+  color: var(--vermillion);
+  font-weight: 600;
+}
+
+/* ── Table of Contents ── */
+.toc {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.toc-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  transition: all var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--gold-light);
+}
+
+.toc-item .toc-num {
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: var(--indigo);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.toc-item.quiz-toc .toc-num {
+  background: var(--vermillion);
+}
+
+/* ── Study Plan Timeline ── */
+.timeline {
+  position: relative;
+  padding-left: 28px;
+  margin: 24px 0;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 8px; top: 4px; bottom: 4px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--indigo-light), var(--gold), var(--vermillion-soft));
+  border-radius: 1px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 28px;
+  padding-left: 20px;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -24px; top: 6px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--indigo);
+}
+
+.timeline-item h4 {
+  font-family: "Noto Serif SC", serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.timeline-item p {
+  font-size: 14px;
+  color: var(--ink-light);
+  line-height: 1.7;
+}
+
+/* ── Daily Schedule ── */
+.schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.schedule-card {
+  background: #fff;
+  border-radius: var(--radius-md);
+  padding: 24px;
+  text-align: center;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition);
+}
+
+.schedule-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+
+.schedule-card .time {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--indigo);
+  margin-bottom: 8px;
+}
+
+.schedule-card .label {
+  font-size: 14px;
+  color: var(--ink-light);
+}
+
+.schedule-card .hours {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--vermillion);
+  margin: 8px 0;
+  font-family: "Noto Serif SC", serif;
+}
+
+/* ── Back to top ── */
+.back-to-top {
+  position: fixed;
+  bottom: 36px;
+  right: 36px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--indigo);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(44,62,107,0.35);
+  transition: all var(--transition);
+  text-decoration: none;
+  font-size: 20px;
+  z-index: 200;
+  border: 2px solid rgba(255,255,255,0.2);
+}
+
+.back-to-top:hover {
+  background: var(--indigo-deep);
+  transform: translateY(-6px);
+  box-shadow: 0 8px 28px rgba(44,62,107,0.45);
+}
+
+/* ── Inline code ── */
+code {
+  background: rgba(44,62,107,0.06);
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-family: "JetBrains Mono", "Consolas", monospace;
+  font-size: 0.88em;
+  color: var(--indigo);
+}
+
+/* ═══════════ QUIZ STYLES ═══════════ */
+
+/* Quiz stats bar */
+.quiz-stats {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+
+.quiz-stat-item {
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 20px 32px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  min-width: 120px;
+}
+
+.quiz-stat-item .stat-number {
+  display: block;
+  font-family: "Noto Serif SC", serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--indigo);
+}
+
+.quiz-stat-item .stat-label {
+  font-size: 13px;
+  color: var(--ink-light);
+  margin-top: 4px;
+}
+
+.quiz-stat-item.total .stat-number { color: var(--ink); }
+.quiz-stat-item.answered .stat-number { color: var(--indigo); }
+.quiz-stat-item.rate .stat-number { color: var(--vermillion); }
+
+/* Quiz subject tabs */
+.quiz-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.quiz-tab-btn {
+  padding: 10px 22px;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: "Noto Sans SC", sans-serif;
+  transition: all var(--transition);
+  letter-spacing: 0.02em;
+}
+
+.quiz-tab-btn:hover {
+  border-color: var(--indigo-light);
+  color: var(--indigo);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.quiz-tab-btn.active {
+  background: var(--indigo);
+  color: #fff;
+  border-color: var(--indigo);
+  box-shadow: 0 4px 12px rgba(44,62,107,0.25);
+}
+
+/* Quiz subject container */
+.quiz-subject {
+  display: none;
+}
+
+.quiz-subject.active {
+  display: block;
+}
+
+/* Quiz question card */
+.quiz-card {
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 30px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition);
+}
+
+.quiz-card:hover { box-shadow: var(--shadow-md); }
+
+.quiz-card .quiz-q-num {
+  display: inline-block;
+  background: var(--indigo);
+  color: #fff;
+  padding: 4px 16px;
+  border-radius: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  letter-spacing: 0.04em;
+}
+
+.quiz-card .quiz-q-text {
+  font-size: 17px;
+  color: var(--ink);
+  margin-bottom: 20px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.quiz-card .quiz-options {
+  margin-bottom: 18px;
+}
+
+.quiz-option {
+  padding: 12px 18px;
+  margin-bottom: 8px;
+  background: #faf9f6;
+  border: 2px solid var(--border-light);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all var(--transition);
+  font-size: 15px;
+  font-family: "JetBrains Mono", "Consolas", monospace;
+}
+
+.quiz-option:hover {
+  background: #f0ede6;
+  border-color: var(--indigo-light);
+}
+
+.quiz-option.selected {
+  background: var(--indigo);
+  color: #fff;
+  border-color: var(--indigo);
+}
+
+.quiz-option.correct {
+  background: #e8f5e9;
+  color: #2e7d32;
+  border-color: #4caf50;
+}
+
+.quiz-option.wrong {
+  background: #fbe9e7;
+  color: #c62828;
+  border-color: #ef5350;
+}
+
+.quiz-option.disabled {
+  pointer-events: none;
+}
+
+.quiz-show-btn {
+  background: #fff;
+  color: var(--indigo);
+  border: 1px solid var(--indigo);
+  padding: 10px 26px;
+  border-radius: 22px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: "Noto Sans SC", sans-serif;
+  transition: all var(--transition);
+  letter-spacing: 0.02em;
+}
+
+.quiz-show-btn:hover {
+  background: var(--indigo);
+  color: #fff;
+}
+
+.quiz-explanation {
+  display: none;
+  margin-top: 18px;
+  padding: 20px 24px;
+  background: linear-gradient(135deg, #faf9f6 0%, #f5f2ec 100%);
+  border-left: 4px solid var(--indigo);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.quiz-explanation.show {
+  display: block;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.quiz-explanation h4 {
+  font-family: "Noto Serif SC", serif;
+  color: var(--indigo);
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.quiz-explanation pre {
+  white-space: pre-wrap;
+  font-family: "JetBrains Mono", "Consolas", monospace;
+  line-height: 1.8;
+  color: var(--ink);
+  font-size: 14px;
+  background: none;
+  padding: 0;
+}
+
+/* ── Hamburger button (hidden on desktop) ── */
+.hamburger {
+  display: none;
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 300;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--indigo);
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(26,39,68,0.3);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0;
+}
+
+.hamburger span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+
+.hamburger.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ── Sidebar overlay (mobile) ── */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 149;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.sidebar-overlay.active {
+  opacity: 1;
+}
+
+/* ── Responsive ── */
+
+/* Tablet & below: sidebar becomes drawer */
+@media (max-width: 1024px) {
+  .hamburger { display: flex; }
+  .sidebar-overlay { display: block; pointer-events: none; }
+  .sidebar-overlay.active { pointer-events: auto; }
+
+  .sidebar {
+    position: fixed;
+    left: -320px;
+    top: 0;
+    width: 300px;
+    max-width: 85vw;
+    height: 100vh;
+    transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 150;
+  }
+
+  .sidebar.open {
+    left: 0;
+    box-shadow: 8px 0 40px rgba(0,0,0,0.35);
+  }
+
+  .main-content {
+    margin-left: 0;
+    padding: 68px 24px 60px;
+    max-width: 100%;
+  }
+}
+
+/* Phone */
+@media (max-width: 640px) {
+  html { font-size: 16px; }
+
+  .main-content {
+    padding: 60px 16px 48px;
+  }
+
+  .page-header { margin-bottom: 36px; }
+  .page-header h1 { font-size: 26px; }
+  .page-header .eyebrow { font-size: 11px; }
+
+  .section-heading { margin: 40px 0 20px; }
+  .section-heading h2 { font-size: 22px; }
+  .sub-heading h3 { font-size: 18px; }
+  .sub-sub-heading h4 { font-size: 15px; }
+
+  .section-divider { margin: 32px 0 28px; font-size: 11px; }
+
+  .card {
+    padding: 20px 18px;
+    margin: 14px 0;
+  }
+
+  .formula-block {
+    padding: 16px 18px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .toc { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .toc-item { padding: 10px 12px; font-size: 13px; }
+  .toc-item .toc-num { width: 26px; height: 26px; font-size: 12px; }
+
+  .schedule-grid { grid-template-columns: 1fr; gap: 10px; }
+  .schedule-card { padding: 18px; }
+  .schedule-card .hours { font-size: 24px; }
+
+  .timeline { padding-left: 22px; }
+  .timeline::before { left: 5px; }
+  .timeline-item::before {
+    left: -21px; top: 4px;
+    width: 12px; height: 12px;
+    border-width: 2px;
+  }
+  .timeline-item { padding-left: 12px; margin-bottom: 20px; }
+  .timeline-item h4 { font-size: 16px; }
+
+  .quiz-stats { gap: 8px; }
+  .quiz-stat-item { padding: 12px 14px; min-width: 70px; border-radius: var(--radius-sm); }
+  .quiz-stat-item .stat-number { font-size: 22px; }
+  .quiz-stat-item .stat-label { font-size: 11px; }
+
+  .quiz-tabs { gap: 6px; }
+  .quiz-tab-btn { padding: 8px 14px; font-size: 12px; border-radius: 18px; }
+
+  .quiz-card { padding: 20px 16px; }
+  .quiz-card .quiz-q-text { font-size: 15px; }
+  .quiz-option {
+    padding: 14px 16px;
+    font-size: 14px;
+    border-radius: 8px;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+  }
+
+  .quiz-show-btn { padding: 10px 20px; font-size: 13px; width: 100%; text-align: center; }
+
+  .back-to-top {
+    bottom: 20px; right: 16px;
+    width: 40px; height: 40px;
+    font-size: 18px;
+  }
+
+  .page-header .meta { gap: 8px; }
+  .page-header .meta .tag { font-size: 11px; padding: 3px 10px; }
+
+  .reset-all-btn { font-size: 12px; margin-bottom: 16px; }
+
+  .checkpoint {
+    width: 32px; height: 32px;
+    font-size: 16px;
+    border-width: 2px;
+    margin-left: 6px;
+  }
+
+  code { font-size: 0.82em; padding: 1px 5px; }
+}
+
+/* ── Print styles ── */
+@media print {
+  .hamburger, .sidebar, .sidebar-overlay, .back-to-top { display: none !important; }
+  .main-content { margin-left: 0; padding: 20px; max-width: 100%; }
+  body { background: #fff; font-size: 12px; }
+  .card, .formula-block, .quiz-card { box-shadow: none; break-inside: avoid; }
+}
+
+/* Scroll animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+<!-- ═══════════ HAMBURGER (mobile only) ═══════════ -->
+<button class="hamburger" id="hamburger" aria-label="菜单">
+  <span></span>
+  <span></span>
+  <span></span>
+</button>
+
+<!-- ═══════════ SIDEBAR OVERLAY (mobile only) ═══════════ -->
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<!-- ═══════════ SIDEBAR ═══════════ -->
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="icon-row">📖</div>
+    <h1>大一期末<br>复习资料</h1>
+    <div class="subtitle">贵州大学 · 电气工程学院</div>
+  </div>
+  <!-- ── Progress ── -->
+  <div class="sidebar-progress">
+    <div class="progress-label"><span>学习进度</span><span class="pct" id="progress-pct">0%</span></div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <span class="progress-reset" onclick="resetProgress()">重置进度</span>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section">
+      <a href="#overview"><span class="dot"></span>总览</a>
+    </div>
+    <div class="nav-section">
+      <a href="#part1"><span class="dot"></span>高等数学</a>
+      <div class="sub-nav">
+        <a href="#p1-ch1">极限理论</a>
+        <a href="#p1-ch2">导数与微分</a>
+        <a href="#p1-ch3">积分</a>
+        <a href="#p1-ch4">微分方程</a>
+        <a href="#p1-ch5">无穷级数</a>
+      </div>
+    </div>
+    <div class="nav-section">
+      <a href="#part2"><span class="dot"></span>线性代数</a>
+      <div class="sub-nav">
+        <a href="#p2-ch1">行列式</a>
+        <a href="#p2-ch2">矩阵</a>
+        <a href="#p2-ch3">线性方程组</a>
+        <a href="#p2-ch4">特征值与特征向量</a>
+      </div>
+    </div>
+    <div class="nav-section">
+      <a href="#part3"><span class="dot"></span>概率论</a>
+      <div class="sub-nav">
+        <a href="#p3-ch1">概率基础</a>
+        <a href="#p3-ch2">随机变量</a>
+      </div>
+    </div>
+    <div class="nav-section">
+      <a href="#part4"><span class="dot"></span>大学物理</a>
+      <div class="sub-nav">
+        <a href="#p4-ch1">力学</a>
+        <a href="#p4-ch2">电磁学</a>
+      </div>
+    </div>
+    <div class="nav-section">
+      <a href="#part5"><span class="dot"></span>5周学习计划</a>
+      <div class="sub-nav">
+        <a href="#p5-plan">详细计划</a>
+        <a href="#p5-tips">学习方法</a>
+        <a href="#p5-formulas">公式速查</a>
+      </div>
+    </div>
+    <div class="nav-section">
+      <a href="#part6" class="quiz-link"><span class="dot"></span>交互练习题</a>
+    </div>
+  </nav>
+</aside>
+
+<!-- ═══════════ MAIN ═══════════ -->
+<main class="main-content">
+
+  <!-- ── Page Header ── -->
+  <header class="page-header" id="overview">
+    <div class="eyebrow">Guizhou University · 测控技术与仪器</div>
+    <h1>大一期末<span class="accent">全科复习</span>资料</h1>
+    <div class="meta">
+      <span class="tag tag-math">高等数学</span>
+      <span class="tag tag-math">线性代数</span>
+      <span class="tag tag-math">概率论</span>
+      <span class="tag tag-physics">大学物理</span>
+      <span class="tag tag-plan">5周冲刺计划</span>
+      <span class="tag tag-quiz">交互练习题</span>
+    </div>
+    <span class="reset-all-btn" onclick="resetProgress()">↺ 重置学习进度</span>
+  </header>
+
+  <!-- ── TOC ── -->
+  <div class="toc">
+    <a href="#part1" class="toc-item"><span class="toc-num">1</span>高等数学</a>
+    <a href="#part2" class="toc-item"><span class="toc-num">2</span>线性代数</a>
+    <a href="#part3" class="toc-item"><span class="toc-num">3</span>概率论</a>
+    <a href="#part4" class="toc-item"><span class="toc-num">4</span>大学物理</a>
+    <a href="#part5" class="toc-item"><span class="toc-num">5</span>5周学习计划</a>
+    <a href="#part6" class="toc-item quiz-toc"><span class="toc-num">6</span>交互练习题</a>
+  </div>
+
+  <div class="section-divider">✦</div>
+
+  <!-- ═══════════ PART 1: 高等数学 ═══════════ -->
+  <section id="part1">
+    <div class="section-heading">
+      <div class="section-number">PART 1</div>
+      <h2>高等数学</h2>
+    </div>
+
+    <!-- Chapter 1: 极限 -->
+    <div id="p1-ch1" class="sub-heading"><h3>第一章：极限理论</h3></div>
+
+    <div class="sub-sub-heading"><h4>1.1 极限的基本概念</h4></div>
+    <p><strong>直观理解：</strong>极限就是"无限接近但不一定相等"——你走向一堵墙，每次走剩余距离的一半，理论上永远到不了，但无限接近。</p>
+    <div class="formula-block">
+      数列极限：lim(n→∞) aₙ = A<br>
+      函数极限：lim(x→x₀) f(x) = A
+    </div>
+
+    <div class="sub-sub-heading"><h4>1.2 两个重要极限（必背！）</h4></div>
+    <div class="card accent-vermillion">
+      <div class="card-label">第一个重要极限</div>
+      <div class="formula-block">
+        lim(x→0) sin(x)/x = <span class="highlight">1</span>
+      </div>
+      <p>记忆方法：当 x 很小时，sin(x) ≈ x</p>
+      <p style="font-size:13px;color:var(--ink-light);margin-top:8px;">变形：lim(x→0) tan(x)/x = 1 &nbsp;|&nbsp; lim(x→0) arcsin(x)/x = 1 &nbsp;|&nbsp; lim(x→0) (1−cos(x))/x² = 1/2</p>
+    </div>
+    <div class="card accent-vermillion">
+      <div class="card-label">第二个重要极限</div>
+      <div class="formula-block">
+        lim(x→∞) (1 + 1/x)^x = <span class="highlight">e</span><br>
+        或：lim(x→0) (1 + x)^(1/x) = e
+      </div>
+      <p>e ≈ 2.71828...</p>
+    </div>
+
+    <div class="sub-sub-heading"><h4>1.3 等价无穷小（超重要！）</h4></div>
+    <p>当 <strong>x → 0</strong> 时：</p>
+    <div class="formula-block">
+      sin(x) ~ x &nbsp;&nbsp;|&nbsp;&nbsp; tan(x) ~ x &nbsp;&nbsp;|&nbsp;&nbsp; arcsin(x) ~ x &nbsp;&nbsp;|&nbsp;&nbsp; arctan(x) ~ x<br>
+      ln(1+x) ~ x &nbsp;&nbsp;|&nbsp;&nbsp; e^x − 1 ~ x &nbsp;&nbsp;|&nbsp;&nbsp; 1 − cos(x) ~ x²/2 &nbsp;&nbsp;|&nbsp;&nbsp; (1+x)^α − 1 ~ αx
+    </div>
+    <div class="card accent-gold">
+      <div class="card-label">例题</div>
+      <p>求 <code>lim(x→0) sin(3x)/tan(2x)</code></p>
+      <p>解：sin(3x) ~ 3x，tan(2x) ~ 2x，原式 = 3x/2x = <strong>3/2</strong></p>
+    </div>
+
+    <div class="sub-sub-heading"><h4>1.4 洛必达法则</h4></div>
+    <div class="formula-block">
+      若 lim f(x) = 0，lim g(x) = 0（或都是∞）<br>
+      则 lim f(x)/g(x) = lim f'(x)/g'(x)
+    </div>
+    <div class="card accent-gold">
+      <div class="card-label">例题</div>
+      <p>求 <code>lim(x→0) (e^x − 1)/x</code></p>
+      <p>上下求导：= lim(x→0) eˣ/1 = <strong>1</strong></p>
+    </div>
+
+    <!-- Chapter 2: 导数与微分 -->
+    <div id="p1-ch2" class="sub-heading"><h3>第二章：导数与微分</h3></div>
+
+    <div class="sub-sub-heading"><h4>2.1 基本导数公式（必背！）</h4></div>
+    <div class="formula-block">
+      (C)' = 0 &nbsp;&nbsp;|&nbsp;&nbsp; (xⁿ)' = nxⁿ⁻¹ &nbsp;&nbsp;|&nbsp;&nbsp; (eˣ)' = eˣ &nbsp;&nbsp;|&nbsp;&nbsp; (aˣ)' = aˣ·ln(a)<br>
+      (ln x)' = 1/x &nbsp;&nbsp;|&nbsp;&nbsp; (sin x)' = cos x &nbsp;&nbsp;|&nbsp;&nbsp; (cos x)' = −sin x<br>
+      (tan x)' = sec²x &nbsp;&nbsp;|&nbsp;&nbsp; (arcsin x)' = 1/√(1−x²) &nbsp;&nbsp;|&nbsp;&nbsp; (arctan x)' = 1/(1+x²)
+    </div>
+
+    <div class="sub-sub-heading"><h4>2.2 求导法则</h4></div>
+    <p><strong>链式法则：</strong></p>
+    <div class="formula-block">
+      [f(g(x))]' = f'(g(x)) · g'(x)<br>
+      <span class="comment">记忆：从外到内，一层层求导</span>
+    </div>
+    <div class="card accent-gold">
+      <div class="card-label">例题</div>
+      <p>y = sin(x²) → y' = cos(x²)·2x = <strong>2x·cos(x²)</strong></p>
+      <p>y = e³ˣ⁺¹ → y' = <strong>3e³ˣ⁺¹</strong></p>
+      <p>y = ln(sin x) → y' = cos x/sin x = <strong>cot x</strong></p>
+    </div>
+
+    <!-- Chapter 3: 积分 -->
+    <div id="p1-ch3" class="sub-heading"><h3>第三章：积分</h3></div>
+
+    <div class="sub-sub-heading"><h4>3.1 基本积分公式（必背！）</h4></div>
+    <div class="formula-block">
+      ∫ xⁿ dx = xⁿ⁺¹/(n+1) + C (n≠−1) &nbsp;&nbsp;|&nbsp;&nbsp; ∫ 1/x dx = ln|x| + C<br>
+      ∫ eˣ dx = eˣ + C &nbsp;&nbsp;|&nbsp;&nbsp; ∫ sin x dx = −cos x + C &nbsp;&nbsp;|&nbsp;&nbsp; ∫ cos x dx = sin x + C<br>
+      ∫ 1/(1+x²) dx = arctan x + C &nbsp;&nbsp;|&nbsp;&nbsp; ∫ 1/√(1−x²) dx = arcsin x + C
+    </div>
+
+    <div class="sub-sub-heading"><h4>3.2 换元积分法</h4></div>
+    <div class="formula-block">
+      <span class="comment">思路：凑成 ∫ f(u)·u' dx = ∫ f(u) du</span>
+    </div>
+    <div class="card accent-gold">
+      <div class="card-label">例题</div>
+      <p>∫ 2x·eˣ² dx = ∫ eˣ² d(x²) = <strong>eˣ² + C</strong></p>
+      <p>∫ sin x·cos x dx = ∫ sin x d(sin x) = <strong>sin²x/2 + C</strong></p>
+    </div>
+
+    <div class="sub-sub-heading"><h4>3.3 分部积分法</h4></div>
+    <div class="formula-block">
+      ∫ u dv = uv − ∫ v du<br>
+      <span class="comment">口诀：反·对·幂·三·指（反三角、对数、幂函数、三角、指数）——前面的选 u，后面的选 dv</span>
+    </div>
+    <div class="card accent-gold">
+      <div class="card-label">例题</div>
+      <p>∫ x·eˣ dx：u = x, dv = eˣ dx → du = dx, v = eˣ</p>
+      <p>= x·eˣ − ∫ eˣ dx = <strong>eˣ(x−1) + C</strong></p>
+    </div>
+
+    <!-- Chapter 4: 微分方程 -->
+    <div id="p1-ch4" class="sub-heading"><h3>第四章：微分方程</h3></div>
+
+    <div class="sub-sub-heading"><h4>4.1 可分离变量</h4></div>
+    <p>形式：<code>dy/dx = f(x)·g(y)</code> → 分离后两边积分</p>
+    <div class="card accent-gold">
+      <div class="card-label">例题</div>
+      <p>dy/dx = xy → dy/y = x dx → ln|y| = x²/2 + C → y = <strong>Ce^(x²/2)</strong></p>
+    </div>
+
+    <div class="sub-sub-heading"><h4>4.2 一阶线性微分方程</h4></div>
+    <p>标准形式：<strong>y' + P(x)y = Q(x)</strong></p>
+    <div class="formula-block">
+      y = e^(−∫P dx) [ ∫ Q·e^(∫P dx) dx + C ]
+    </div>
+
+    <!-- Chapter 5: 无穷级数 -->
+    <div id="p1-ch5" class="sub-heading"><h3>第五章：无穷级数</h3></div>
+
+    <div class="sub-sub-heading"><h4>5.1 幂级数展开（必背！）</h4></div>
+    <div class="formula-block">
+      eˣ = 1 + x + x²/2! + x³/3! + ...<br>
+      sin x = x − x³/3! + x⁵/5! − ...<br>
+      cos x = 1 − x²/2! + x⁴/4! − ...<br>
+      ln(1+x) = x − x²/2 + x³/3 − ...<br>
+      1/(1−x) = 1 + x + x² + x³ + ... &nbsp;<span class="comment">(|x|&lt;1)</span>
+    </div>
+
+    <div class="sub-sub-heading"><h4>5.2 级数收敛判别</h4></div>
+    <div class="formula-block">
+      比值判别法：lim |aₙ₊₁/aₙ| = ρ<br>
+      ρ &lt; 1 → 收敛 &nbsp;&nbsp;|&nbsp;&nbsp; ρ &gt; 1 → 发散
+    </div>
+  </section>
+
+  <div class="section-divider">✦</div>
+
+  <!-- ═══════════ PART 2: 线性代数 ═══════════ -->
+  <section id="part2">
+    <div class="section-heading">
+      <div class="section-number">PART 2</div>
+      <h2>线性代数</h2>
+    </div>
+
+    <div id="p2-ch1" class="sub-heading"><h3>第一章：行列式</h3></div>
+    <div class="sub-sub-heading"><h4>1.1 行列式计算</h4></div>
+    <div class="formula-block">
+      二阶：|a b; c d| = ad − bc<br>
+      三阶：主对角线乘积之和 − 副对角线乘积之和
+    </div>
+
+    <div class="sub-sub-heading"><h4>1.2 行列式性质</h4></div>
+    <div class="formula-block">
+      1. 转置不变：|A| = |Aᵀ|<br>
+      2. 互换两行，变号<br>
+      3. 某行乘 k，行列式乘 k<br>
+      4. 某行加另一行的 k 倍，不变
+    </div>
+
+    <div id="p2-ch2" class="sub-heading"><h3>第二章：矩阵</h3></div>
+    <div class="sub-sub-heading"><h4>2.1 矩阵运算</h4></div>
+    <div class="formula-block">
+      乘法：C = AB，cᵢⱼ = Σ aᵢₖ·bₖⱼ &nbsp;&nbsp;<span class="comment">注意 AB ≠ BA</span><br>
+      转置：(AB)ᵀ = BᵀAᵀ &nbsp;&nbsp;<span class="comment">注意顺序！</span>
+    </div>
+
+    <div class="sub-sub-heading"><h4>2.2 逆矩阵</h4></div>
+    <p>可逆条件：<strong>|A| ≠ 0</strong></p>
+    <div class="formula-block">
+      求逆方法：(A | I) → (I | A⁻¹) &nbsp;&nbsp;<span class="comment">用初等行变换</span><br>
+      (AB)⁻¹ = B⁻¹A⁻¹ &nbsp;&nbsp;<span class="comment">注意顺序！</span>
+    </div>
+
+    <div id="p2-ch3" class="sub-heading"><h3>第三章：线性方程组</h3></div>
+    <div class="sub-sub-heading"><h4>3.1 解的判定</h4></div>
+    <div class="card accent-indigo">
+      <div class="formula-block">
+        设 A 是系数矩阵，Ā 是增广矩阵<br>
+        无解 ⟺ r(A) &lt; r(Ā)<br>
+        唯一解 ⟺ r(A) = r(Ā) = n<br>
+        无穷多解 ⟺ r(A) = r(Ā) &lt; n
+      </div>
+    </div>
+
+    <div class="sub-sub-heading"><h4>3.2 齐次方程组 Ax = 0</h4></div>
+    <div class="formula-block">
+      只有零解 ⟺ r(A) = n<br>
+      有非零解 ⟺ r(A) &lt; n
+    </div>
+
+    <div id="p2-ch4" class="sub-heading"><h3>第四章：特征值与特征向量</h3></div>
+    <div class="sub-sub-heading"><h4>4.1 求法</h4></div>
+    <div class="formula-block">
+      1. 求特征值：|A − λI| = 0<br>
+      2. 对每个 λ，求 (A − λI)x = 0 的非零解
+    </div>
+    <div class="sub-sub-heading"><h4>4.2 性质</h4></div>
+    <div class="formula-block">
+      Σλᵢ = tr(A)（迹）&nbsp;&nbsp;|&nbsp;&nbsp; Πλᵢ = |A|
+    </div>
+  </section>
+
+  <div class="section-divider">✦</div>
+
+  <!-- ═══════════ PART 3: 概率论 ═══════════ -->
+  <section id="part3">
+    <div class="section-heading">
+      <div class="section-number">PART 3</div>
+      <h2>概率论</h2>
+    </div>
+
+    <div id="p3-ch1" class="sub-heading"><h3>第一章：概率基础</h3></div>
+
+    <div class="sub-sub-heading"><h4>1.1 概率公式</h4></div>
+    <div class="formula-block">
+      加法公式：P(A∪B) = P(A) + P(B) − P(AB)<br>
+      条件概率：P(A|B) = P(AB)/P(B)<br>
+      乘法公式：P(AB) = P(A)·P(B|A)
+    </div>
+
+    <div class="sub-sub-heading"><h4>1.2 全概率公式</h4></div>
+    <div class="formula-block">P(A) = Σ P(Bᵢ)·P(A|Bᵢ)</div>
+
+    <div class="sub-sub-heading"><h4>1.3 贝叶斯公式</h4></div>
+    <div class="formula-block">P(Bⱼ|A) = P(Bⱼ)·P(A|Bⱼ) / Σ P(Bᵢ)·P(A|Bᵢ)</div>
+
+    <div id="p3-ch2" class="sub-heading"><h3>第二章：随机变量</h3></div>
+
+    <div class="sub-sub-heading"><h4>2.1 常见分布</h4></div>
+    <div class="card accent-indigo">
+      <div class="card-label">二项分布 B(n,p)</div>
+      <div class="formula-block">P(X=k) = C(n,k)·pᵏ·(1−p)ⁿ⁻ᵏ &nbsp;&nbsp;|&nbsp;&nbsp; E(X) = np &nbsp;&nbsp;|&nbsp;&nbsp; D(X) = np(1−p)</div>
+    </div>
+    <div class="card accent-indigo">
+      <div class="card-label">泊松分布 P(λ)</div>
+      <div class="formula-block">P(X=k) = (λᵏ/k!)·e⁻λ &nbsp;&nbsp;|&nbsp;&nbsp; E(X) = D(X) = λ</div>
+    </div>
+    <div class="card accent-indigo">
+      <div class="card-label">正态分布 N(μ,σ²)</div>
+      <div class="formula-block">f(x) = (1/√(2πσ²))·e^(−(x−μ)²/(2σ²)) &nbsp;&nbsp;|&nbsp;&nbsp; E(X) = μ &nbsp;&nbsp;|&nbsp;&nbsp; D(X) = σ²</div>
+    </div>
+    <p><strong>标准化：</strong>Z = (X−μ)/σ ~ N(0,1)</p>
+
+    <div class="sub-sub-heading"><h4>2.2 数字特征</h4></div>
+    <div class="formula-block">
+      E(X+Y) = E(X) + E(Y) &nbsp;&nbsp;|&nbsp;&nbsp; E(XY) = E(X)·E(Y)（独立时）<br>
+      D(X) = E(X²) − [E(X)]² &nbsp;&nbsp;|&nbsp;&nbsp; D(X+Y) = D(X) + D(Y)（独立时）
+    </div>
+  </section>
+
+  <div class="section-divider">✦</div>
+
+  <!-- ═══════════ PART 4: 大学物理 ═══════════ -->
+  <section id="part4">
+    <div class="section-heading">
+      <div class="section-number">PART 4</div>
+      <h2>大学物理</h2>
+    </div>
+
+    <div id="p4-ch1" class="sub-heading"><h3>第一章：力学</h3></div>
+
+    <div class="sub-sub-heading"><h4>1.1 运动学</h4></div>
+    <div class="formula-block">
+      匀变速直线运动：v = v₀ + at &nbsp;&nbsp;|&nbsp;&nbsp; x = v₀t + ½at² &nbsp;&nbsp;|&nbsp;&nbsp; v² − v₀² = 2ax<br>
+      圆周运动：v = Rω &nbsp;&nbsp;|&nbsp;&nbsp; aₙ = v²/R = Rω²（向心加速度）
+    </div>
+
+    <div class="sub-sub-heading"><h4>1.2 牛顿定律</h4></div>
+    <div class="formula-block">F = ma</div>
+
+    <div class="sub-sub-heading"><h4>1.3 动量</h4></div>
+    <div class="formula-block">
+      动量定理：I = Δp，∫F dt = m(v₂ − v₁)<br>
+      动量守恒：若 F合 = 0，则 Σp = 常数
+    </div>
+
+    <div class="sub-sub-heading"><h4>1.4 能量</h4></div>
+    <div class="formula-block">
+      动能定理：W = ΔEₖ = ½mv₂² − ½mv₁²<br>
+      机械能守恒：Eₖ + Eₚ = 常数
+    </div>
+
+    <div class="sub-sub-heading"><h4>1.5 刚体转动</h4></div>
+    <div class="formula-block">
+      转动定律：M = Iα<br>
+      转动惯量：细棒（绕端点）I = ⅓ML² &nbsp;|&nbsp; 圆盘 I = ½MR² &nbsp;|&nbsp; 球体 I = ⅖MR²<br>
+      角动量守恒：若 M = 0，则 L = Iω = 常数
+    </div>
+
+    <div id="p4-ch2" class="sub-heading"><h3>第二章：电磁学</h3></div>
+
+    <div class="sub-sub-heading"><h4>2.1 静电场</h4></div>
+    <div class="formula-block">
+      库仑定律：F = kq₁q₂/r² &nbsp;&nbsp;(k = 9.0×10⁹ N·m²/C²)<br>
+      电场强度：E = F/q &nbsp;&nbsp;|&nbsp;&nbsp; 点电荷：E = kQ/r²<br>
+      高斯定理：∮E·dS = Q内/ε₀<br>
+      电势：U = ∫E·dl &nbsp;&nbsp;|&nbsp;&nbsp; 点电荷：V = kQ/r
+    </div>
+
+    <div class="sub-sub-heading"><h4>2.2 磁场</h4></div>
+    <div class="formula-block">
+      洛伦兹力：F = qvB（v⊥B时）&nbsp;&nbsp;|&nbsp;&nbsp; 安培力：F = BIL（I⊥B时）<br>
+      无限长直导线：B = μ₀I/(2πr) &nbsp;&nbsp;|&nbsp;&nbsp; 螺线管内部：B = μ₀nI<br>
+      安培环路定理：∮B·dl = μ₀I内
+    </div>
+
+    <div class="sub-sub-heading"><h4>2.3 电磁感应</h4></div>
+    <div class="formula-block">
+      法拉第定律：ε = −dΦ/dt<br>
+      动生电动势：ε = BLv<br>
+      自感：ε = −L(dI/dt) &nbsp;&nbsp;|&nbsp;&nbsp; 螺线管：L = μ₀n²lS
+    </div>
+  </section>
+
+  <div class="section-divider">✦</div>
+
+  <!-- ═══════════ PART 5: 5周学习计划 ═══════════ -->
+  <section id="part5">
+    <div class="section-heading">
+      <div class="section-number">PART 5</div>
+      <h2>5周学习计划</h2>
+    </div>
+
+    <div id="p5-plan" class="sub-heading"><h3>总体安排</h3></div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <h4>第1周：高等数学（极限、导数、积分）</h4>
+        <p>Day 1-2 极限 → Day 3-4 导数 → Day 5-6 积分 → Day 7 周测</p>
+      </div>
+      <div class="timeline-item">
+        <h4>第2周：高等数学（微分方程、级数）</h4>
+        <p>Day 1-2 微分方程 → Day 3-5 无穷级数 → Day 6-7 高数总复习</p>
+      </div>
+      <div class="timeline-item">
+        <h4>第3周：线性代数 + 概率论</h4>
+        <p>Day 1-3 线性代数（100题）→ Day 4-7 概率论（100题）</p>
+      </div>
+      <div class="timeline-item">
+        <h4>第4周：大学物理（力学）</h4>
+        <p>Day 1-3 力学基础 → Day 4-7 力学深化 + 真题</p>
+      </div>
+      <div class="timeline-item">
+        <h4>第5周：电磁学 + 总复习</h4>
+        <p>Day 1-3 电磁学 → Day 4-5 物理总复习 → Day 6-7 全科冲刺</p>
+      </div>
+    </div>
+
+    <div class="sub-heading"><h3>每天时间表</h3></div>
+    <div class="schedule-grid">
+      <div class="schedule-card">
+        <div class="time">上午 8:00 – 11:00</div>
+        <div class="hours">3h</div>
+        <div class="label">学习新内容</div>
+      </div>
+      <div class="schedule-card">
+        <div class="time">下午 2:00 – 4:00</div>
+        <div class="hours">2h</div>
+        <div class="label">做题巩固</div>
+      </div>
+      <div class="schedule-card">
+        <div class="time">晚上 7:00 – 9:00</div>
+        <div class="hours">2h</div>
+        <div class="label">复习总结</div>
+      </div>
+    </div>
+
+    <!-- 第1周 -->
+    <div class="sub-heading"><h3>第1周详细计划</h3></div>
+    <div class="card accent-indigo">
+      <p><strong>Day 1–2：极限</strong> — 学习极限概念、两个重要极限、等价无穷小，做50道极限题，总结易错点</p>
+      <p><strong>Day 3–4：导数</strong> — 背公式、复合函数求导练习，做导数应用题（单调性、极值），整理求导技巧</p>
+      <p><strong>Day 5–6：积分</strong> — 学习换元法、分部积分，做积分计算题，总结积分方法</p>
+      <p><strong>Day 7：周测</strong> — 模拟考试（极限+导数+积分），查漏补缺</p>
+    </div>
+
+    <!-- 第2周 -->
+    <div class="sub-heading"><h3>第2周详细计划</h3></div>
+    <div class="card accent-indigo">
+      <p><strong>Day 1–2：微分方程</strong> — 可分离变量 + 一阶线性方程，做题50道</p>
+      <p><strong>Day 3–5：无穷级数</strong> — 级数收敛判别、幂级数展开、泰勒公式，做题50道</p>
+      <p><strong>Day 6–7：高数总复习</strong> — 做历年真题，整理错题</p>
+    </div>
+
+    <!-- 第3周 -->
+    <div class="sub-heading"><h3>第3周详细计划</h3></div>
+    <div class="card accent-indigo">
+      <p><strong>Day 1–3：线性代数</strong> — 行列式计算、矩阵运算与求逆、线性方程组、特征值特征向量，做题100道</p>
+      <p><strong>Day 4–7：概率论</strong> — 概率公式、常见分布、数字特征，做题100道</p>
+    </div>
+
+    <!-- 第4周 -->
+    <div class="sub-heading"><h3>第4周详细计划</h3></div>
+    <div class="card accent-indigo">
+      <p><strong>Day 1–3：力学</strong> — 运动学公式、牛顿定律、动量能量、刚体转动，做题80道</p>
+      <p><strong>Day 4–7：力学深化</strong> — 综合题训练 + 历年真题</p>
+    </div>
+
+    <!-- 第5周 -->
+    <div class="sub-heading"><h3>第5周详细计划</h3></div>
+    <div class="card accent-indigo">
+      <p><strong>Day 1–3：电磁学</strong> — 静电场、磁场、电磁感应，做题80道</p>
+      <p><strong>Day 4–5：物理总复习</strong> — 历年真题，查漏补缺</p>
+      <p><strong>Day 6–7：全科总复习</strong> — 模拟考试，最后冲刺</p>
+    </div>
+
+    <!-- 学习方法 -->
+    <div id="p5-tips" class="sub-heading"><h3>学习方法</h3></div>
+    <div class="card accent-jade">
+      <div class="card-label">高数 · 学习方法</div>
+      <p>公式必须背熟 · <strong>大量刷题</strong>（至少500题）· 总结题型 · 重视计算准确性</p>
+    </div>
+    <div class="card accent-jade">
+      <div class="card-label">线代 · 学习方法</div>
+      <p>理解概念 · 掌握计算方法 · 多做矩阵运算</p>
+    </div>
+    <div class="card accent-jade">
+      <div class="card-label">概率论 · 学习方法</div>
+      <p>记住常见分布 · 理解概率公式 · 多做应用题</p>
+    </div>
+    <div class="card accent-jade">
+      <div class="card-label">物理 · 学习方法</div>
+      <p>理解物理图像 · 记住公式 · 注意单位换算 · 画图分析</p>
+    </div>
+    <div class="card accent-gold">
+      <div class="card-label">刷题策略</div>
+      <p>先做基础题（60%）→ 再做中等题（30%）→ 最后做难题（10%）· <strong>错题必须重做3遍</strong></p>
+    </div>
+    <div class="card accent-vermillion">
+      <div class="card-label">考前冲刺</div>
+      <p>最后3天只看错题和公式 · 保证睡眠 · 调整心态</p>
+    </div>
+
+    <!-- 公式速查 -->
+    <div id="p5-formulas" class="sub-heading"><h3>重要公式速查表</h3></div>
+    <div class="card accent-indigo">
+      <div class="card-label">高数核心公式</div>
+      <div class="formula-block">lim(x→0) sin x/x = 1 &nbsp;|&nbsp; lim(x→∞) (1+1/x)^x = e &nbsp;|&nbsp; (eˣ)' = eˣ &nbsp;|&nbsp; ∫ 1/x dx = ln|x| + C</div>
+    </div>
+    <div class="card accent-indigo">
+      <div class="card-label">线代核心公式</div>
+      <div class="formula-block">|AB| = |A||B| &nbsp;|&nbsp; (AB)⁻¹ = B⁻¹A⁻¹ &nbsp;|&nbsp; r(A) = r(Ā) = n → 唯一解</div>
+    </div>
+    <div class="card accent-indigo">
+      <div class="card-label">概率核心公式</div>
+      <div class="formula-block">P(A∪B) = P(A) + P(B) − P(AB) &nbsp;|&nbsp; E(X+Y) = E(X) + E(Y) &nbsp;|&nbsp; D(X) = E(X²) − [E(X)]²</div>
+    </div>
+    <div class="card accent-indigo">
+      <div class="card-label">物理核心公式</div>
+      <div class="formula-block">F = ma &nbsp;|&nbsp; p = mv &nbsp;|&nbsp; Eₖ = ½mv² &nbsp;|&nbsp; E = kQ/r² &nbsp;|&nbsp; B = μ₀I/(2πr) &nbsp;|&nbsp; ε = −dΦ/dt</div>
+    </div>
+
+    <p style="margin-top:40px;text-align:center;font-family:'Noto Serif SC',serif;font-size:20px;font-weight:700;color:var(--vermillion);">
+      祝你考试顺利！加油！🎓
+    </p>
+  </section>
+
+  <div class="section-divider">✦</div>
+
+  <!-- ═══════════ PART 6: 交互练习题 ═══════════ -->
+  <section id="part6">
+    <div class="section-heading">
+      <div class="section-number">PART 6</div>
+      <h2>交互练习题</h2>
+    </div>
+
+    <div class="quiz-stats">
+      <div class="quiz-stat-item total">
+        <span class="stat-number" id="total-questions">0</span>
+        <span class="stat-label">总题数</span>
+      </div>
+      <div class="quiz-stat-item answered">
+        <span class="stat-number" id="answered-questions">0</span>
+        <span class="stat-label">已答题</span>
+      </div>
+      <div class="quiz-stat-item rate">
+        <span class="stat-number" id="correct-rate">0%</span>
+        <span class="stat-label">正确率</span>
+      </div>
+    </div>
+
+    <div class="quiz-tabs">
+      <button class="quiz-tab-btn active" onclick="showSubject('高等数学')">高等数学</button>
+      <button class="quiz-tab-btn" onclick="showSubject('线性代数')">线性代数</button>
+      <button class="quiz-tab-btn" onclick="showSubject('概率论')">概率论</button>
+      <button class="quiz-tab-btn" onclick="showSubject('大学物理')">大学物理</button>
+    </div>
+
+    <!-- 高等数学练习题 -->
+    <div class="quiz-subject active" id="quiz-高等数学">
+      <div class="quiz-card">
+        <span class="quiz-q-num">第 1 题</span>
+        <div class="quiz-q-text">求极限：lim(x→0) sin(3x)/x</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'A')">A. 1</div>
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'B')">B. 3</div>
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'C')">C. 0</div>
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'D')">D. ∞</div>
+        </div>
+        <button class="quiz-show-btn" onclick="toggleExplanation(this)">查看解析</button>
+        <div class="quiz-explanation">
+          <h4>详细解析：</h4>
+          <pre>
+解析：
+使用等价无穷小：sin(3x) ~ 3x (当x→0时)
+
+原式 = lim(x→0) 3x/x = 3
+
+答案：B. 3
+          </pre>
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <span class="quiz-q-num">第 2 题</span>
+        <div class="quiz-q-text">求导数：y = e^(2x+1) 的导数是？</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'A')">A. e^(2x+1)</div>
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'B')">B. 2e^(2x+1)</div>
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'C')">C. e^(2x)</div>
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'D')">D. 2e^x</div>
+        </div>
+        <button class="quiz-show-btn" onclick="toggleExplanation(this)">查看解析</button>
+        <div class="quiz-explanation">
+          <h4>详细解析：</h4>
+          <pre>
+解析：
+使用复合函数求导（链式法则）
+
+外层：(e^u)' = e^u
+内层：(2x+1)' = 2
+
+y' = e^(2x+1) · 2 = 2e^(2x+1)
+
+答案：B. 2e^(2x+1)
+          </pre>
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <span class="quiz-q-num">第 3 题</span>
+        <div class="quiz-q-text">计算积分：∫ 2x·e^(x²) dx</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="selectOption(this, 'A', 'A')">A. e^(x²) + C</div>
+          <div class="quiz-option" onclick="selectOption(this, 'A', 'B')">B. 2e^(x²) + C</div>
+          <div class="quiz-option" onclick="selectOption(this, 'A', 'C')">C. x²e^(x²) + C</div>
+          <div class="quiz-option" onclick="selectOption(this, 'A', 'D')">D. e^(2x²) + C</div>
+        </div>
+        <button class="quiz-show-btn" onclick="toggleExplanation(this)">查看解析</button>
+        <div class="quiz-explanation">
+          <h4>详细解析：</h4>
+          <pre>
+解析：
+使用凑微分法
+
+注意到 (x²)' = 2x
+
+所以：∫ 2x·e^(x²) dx = ∫ e^(x²) d(x²) = e^(x²) + C
+
+答案：A. e^(x²) + C
+          </pre>
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <span class="quiz-q-num">第 4 题</span>
+        <div class="quiz-q-text">微分方程 dy/dx = xy 的通解是？</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="selectOption(this, 'C', 'A')">A. y = Ce^x</div>
+          <div class="quiz-option" onclick="selectOption(this, 'C', 'B')">B. y = Ce^(x²)</div>
+          <div class="quiz-option" onclick="selectOption(this, 'C', 'C')">C. y = Ce^(x²/2)</div>
+          <div class="quiz-option" onclick="selectOption(this, 'C', 'D')">D. y = Cx²</div>
+        </div>
+        <button class="quiz-show-btn" onclick="toggleExplanation(this)">查看解析</button>
+        <div class="quiz-explanation">
+          <h4>详细解析：</h4>
+          <pre>
+解析：
+这是可分离变量的微分方程
+
+分离变量：dy/y = x dx
+
+两边积分：∫ dy/y = ∫ x dx
+         ln|y| = x²/2 + C₁
+         y = Ce^(x²/2)
+
+答案：C. y = Ce^(x²/2)
+          </pre>
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <span class="quiz-q-num">第 5 题</span>
+        <div class="quiz-q-text">级数 Σ(1/2^n) 从n=1到∞ 的和是？</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="selectOption(this, 'A', 'A')">A. 1</div>
+          <div class="quiz-option" onclick="selectOption(this, 'A', 'B')">B. 2</div>
+          <div class="quiz-option" onclick="selectOption(this, 'A', 'C')">C. 1/2</div>
+          <div class="quiz-option" onclick="selectOption(this, 'A', 'D')">D. 发散</div>
+        </div>
+        <button class="quiz-show-btn" onclick="toggleExplanation(this)">查看解析</button>
+        <div class="quiz-explanation">
+          <h4>详细解析：</h4>
+          <pre>
+解析：
+这是等比级数，首项 a = 1/2，公比 r = 1/2
+
+等比级数求和公式：S = a/(1-r)
+
+S = (1/2)/(1-1/2) = (1/2)/(1/2) = 1
+
+答案：A. 1
+          </pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- 线性代数练习题 -->
+    <div class="quiz-subject" id="quiz-线性代数">
+      <div class="quiz-card">
+        <span class="quiz-q-num">第 1 题</span>
+        <div class="quiz-q-text">计算二阶行列式：|1 2|
+                    |3 4|</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="selectOption(this, 'A', 'A')">A. -2</div>
+          <div class="quiz-option" onclick="selectOption(this, 'A', 'B')">B. 2</div>
+          <div class="quiz-option" onclick="selectOption(this, 'A', 'C')">C. 10</div>
+          <div class="quiz-option" onclick="selectOption(this, 'A', 'D')">D. -10</div>
+        </div>
+        <button class="quiz-show-btn" onclick="toggleExplanation(this)">查看解析</button>
+        <div class="quiz-explanation">
+          <h4>详细解析：</h4>
+          <pre>
+解析：
+二阶行列式公式：|a b| = ad - bc
+              |c d|
+
+= 1×4 - 2×3 = 4 - 6 = -2
+
+答案：A. -2
+          </pre>
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <span class="quiz-q-num">第 2 题</span>
+        <div class="quiz-q-text">若矩阵A可逆，则下列哪个正确？</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'A')">A. |A| = 0</div>
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'B')">B. |A| ≠ 0</div>
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'C')">C. r(A) < n</div>
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'D')">D. A = 0</div>
+        </div>
+        <button class="quiz-show-btn" onclick="toggleExplanation(this)">查看解析</button>
+        <div class="quiz-explanation">
+          <h4>详细解析：</h4>
+          <pre>
+解析：
+矩阵可逆的充要条件是行列式不为零
+
+|A| ≠ 0 ⟺ A可逆
+
+其他选项：
+- |A| = 0 表示不可逆
+- r(A) < n 表示不满秩，不可逆
+- A = 0 显然不可逆
+
+答案：B. |A| ≠ 0
+          </pre>
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <span class="quiz-q-num">第 3 题</span>
+        <div class="quiz-q-text">线性方程组Ax=b，若r(A)=r(Ā)=n，则方程组？</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'A')">A. 无解</div>
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'B')">B. 唯一解</div>
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'C')">C. 无穷多解</div>
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'D')">D. 不确定</div>
+        </div>
+        <button class="quiz-show-btn" onclick="toggleExplanation(this)">查看解析</button>
+        <div class="quiz-explanation">
+          <h4>详细解析：</h4>
+          <pre>
+解析：
+线性方程组解的判定：
+
+r(A) < r(Ā) → 无解
+r(A) = r(Ā) = n → 唯一解
+r(A) = r(Ā) < n → 无穷多解
+
+题目中 r(A) = r(Ā) = n，所以有唯一解
+
+答案：B. 唯一解
+          </pre>
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <span class="quiz-q-num">第 4 题</span>
+        <div class="quiz-q-text">矩阵A的特征值为2, 3, 5，则|A|=?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'A')">A. 10</div>
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'B')">B. 30</div>
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'C')">C. 6</div>
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'D')">D. 15</div>
+        </div>
+        <button class="quiz-show-btn" onclick="toggleExplanation(this)">查看解析</button>
+        <div class="quiz-explanation">
+          <h4>详细解析：</h4>
+          <pre>
+解析：
+矩阵行列式等于所有特征值的乘积
+
+|A| = λ₁ · λ₂ · λ₃ = 2 × 3 × 5 = 30
+
+答案：B. 30
+          </pre>
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <span class="quiz-q-num">第 5 题</span>
+        <div class="quiz-q-text">(AB)^(-1) = ?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'A')">A. A^(-1)B^(-1)</div>
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'B')">B. B^(-1)A^(-1)</div>
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'C')">C. AB^(-1)</div>
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'D')">D. BA^(-1)</div>
+        </div>
+        <button class="quiz-show-btn" onclick="toggleExplanation(this)">查看解析</button>
+        <div class="quiz-explanation">
+          <h4>详细解析：</h4>
+          <pre>
+解析：
+矩阵乘积的逆等于各矩阵逆的反序乘积
+
+(AB)^(-1) = B^(-1)A^(-1)
+
+注意顺序是反的！
+
+验证：(AB)(B^(-1)A^(-1)) = A(BB^(-1))A^(-1) = AIA^(-1) = AA^(-1) = I
+
+答案：B. B^(-1)A^(-1)
+          </pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- 概率论练习题 -->
+    <div class="quiz-subject" id="quiz-概率论">
+      <div class="quiz-card">
+        <span class="quiz-q-num">第 1 题</span>
+        <div class="quiz-q-text">P(A∪B) = ?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'A')">A. P(A) + P(B)</div>
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'B')">B. P(A) + P(B) - P(AB)</div>
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'C')">C. P(A)·P(B)</div>
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'D')">D. P(A) - P(B)</div>
+        </div>
+        <button class="quiz-show-btn" onclick="toggleExplanation(this)">查看解析</button>
+        <div class="quiz-explanation">
+          <h4>详细解析：</h4>
+          <pre>
+解析：
+概率加法公式（容斥原理）
+
+P(A∪B) = P(A) + P(B) - P(AB)
+
+减去P(AB)是因为A和B的交集被重复计算了一次
+
+特殊情况：若A、B互斥，则P(AB)=0，此时P(A∪B)=P(A)+P(B)
+
+答案：B. P(A) + P(B) - P(AB)
+          </pre>
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <span class="quiz-q-num">第 2 题</span>
+        <div class="quiz-q-text">X ~ B(10, 0.3)，则E(X) = ?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="selectOption(this, 'A', 'A')">A. 3</div>
+          <div class="quiz-option" onclick="selectOption(this, 'A', 'B')">B. 2.1</div>
+          <div class="quiz-option" onclick="selectOption(this, 'A', 'C')">C. 10</div>
+          <div class="quiz-option" onclick="selectOption(this, 'A', 'D')">D. 0.3</div>
+        </div>
+        <button class="quiz-show-btn" onclick="toggleExplanation(this)">查看解析</button>
+        <div class="quiz-explanation">
+          <h4>详细解析：</h4>
+          <pre>
+解析：
+二项分布 B(n, p) 的期望公式：E(X) = np
+
+题目中 n = 10, p = 0.3
+
+E(X) = 10 × 0.3 = 3
+
+答案：A. 3
+          </pre>
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <span class="quiz-q-num">第 3 题</span>
+        <div class="quiz-q-text">X ~ N(2, 9)，则D(X) = ?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'A')">A. 2</div>
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'B')">B. 9</div>
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'C')">C. 3</div>
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'D')">D. 4</div>
+        </div>
+        <button class="quiz-show-btn" onclick="toggleExplanation(this)">查看解析</button>
+        <div class="quiz-explanation">
+          <h4>详细解析：</h4>
+          <pre>
+解析：
+正态分布 N(μ, σ²) 的记号中：
+- μ 是期望（均值）
+- σ² 是方差
+
+题目中 X ~ N(2, 9)
+所以 E(X) = 2, D(X) = 9
+
+注意：标准差 σ = √9 = 3
+
+答案：B. 9
+          </pre>
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <span class="quiz-q-num">第 4 题</span>
+        <div class="quiz-q-text">若X、Y独立，则D(X+Y) = ?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="selectOption(this, 'A', 'A')">A. D(X) + D(Y)</div>
+          <div class="quiz-option" onclick="selectOption(this, 'A', 'B')">B. D(X) - D(Y)</div>
+          <div class="quiz-option" onclick="selectOption(this, 'A', 'C')">C. D(X)·D(Y)</div>
+          <div class="quiz-option" onclick="selectOption(this, 'A', 'D')">D. 0</div>
+        </div>
+        <button class="quiz-show-btn" onclick="toggleExplanation(this)">查看解析</button>
+        <div class="quiz-explanation">
+          <h4>详细解析：</h4>
+          <pre>
+解析：
+方差的性质：
+
+若X、Y独立，则：
+D(X+Y) = D(X) + D(Y)
+D(X-Y) = D(X) + D(Y)  （注意也是加！）
+
+注意：
+- 期望总是满足 E(X+Y) = E(X) + E(Y)（不需要独立）
+- 方差只有在独立时才满足 D(X+Y) = D(X) + D(Y)
+
+答案：A. D(X) + D(Y)
+          </pre>
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <span class="quiz-q-num">第 5 题</span>
+        <div class="quiz-q-text">条件概率 P(A|B) = ?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'A')">A. P(A)/P(B)</div>
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'B')">B. P(AB)/P(B)</div>
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'C')">C. P(B)/P(A)</div>
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'D')">D. P(A)·P(B)</div>
+        </div>
+        <button class="quiz-show-btn" onclick="toggleExplanation(this)">查看解析</button>
+        <div class="quiz-explanation">
+          <h4>详细解析：</h4>
+          <pre>
+解析：
+条件概率定义：在B发生的条件下A发生的概率
+
+P(A|B) = P(AB)/P(B)  (P(B) > 0)
+
+理解：
+- 分子P(AB)：A和B同时发生的概率
+- 分母P(B)：B发生的概率
+- 相当于把样本空间缩小到B
+
+答案：B. P(AB)/P(B)
+          </pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- 大学物理练习题 -->
+    <div class="quiz-subject" id="quiz-大学物理">
+      <div class="quiz-card">
+        <span class="quiz-q-num">第 1 题</span>
+        <div class="quiz-q-text">匀变速直线运动，v₀=0, a=2m/s², t=3s，则x=?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'A')">A. 6m</div>
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'B')">B. 9m</div>
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'C')">C. 12m</div>
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'D')">D. 18m</div>
+        </div>
+        <button class="quiz-show-btn" onclick="toggleExplanation(this)">查看解析</button>
+        <div class="quiz-explanation">
+          <h4>详细解析：</h4>
+          <pre>
+解析：
+匀变速直线运动位移公式：x = v₀t + (1/2)at²
+
+已知：v₀ = 0, a = 2m/s², t = 3s
+
+代入：x = 0×3 + (1/2)×2×3²
+      = 0 + 1×9
+      = 9m
+
+答案：B. 9m
+          </pre>
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <span class="quiz-q-num">第 2 题</span>
+        <div class="quiz-q-text">质量m=2kg的物体，速度从v₁=3m/s变为v₂=5m/s，动能变化ΔEₖ=?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'A')">A. 8J</div>
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'B')">B. 16J</div>
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'C')">C. 4J</div>
+          <div class="quiz-option" onclick="selectOption(this, 'B', 'D')">D. 32J</div>
+        </div>
+        <button class="quiz-show-btn" onclick="toggleExplanation(this)">查看解析</button>
+        <div class="quiz-explanation">
+          <h4>详细解析：</h4>
+          <pre>
+解析：
+动能公式：Eₖ = (1/2)mv²
+
+ΔEₖ = (1/2)mv₂² - (1/2)mv₁²
+    = (1/2)×2×5² - (1/2)×2×3²
+    = 25 - 9
+    = 16J
+
+答案：B. 16J
+          </pre>
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <span class="quiz-q-num">第 3 题</span>
+        <div class="quiz-q-text">点电荷Q=2×10⁻⁶C，距离r=0.1m处的电场强度E=?（k=9×10⁹）</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="selectOption(this, 'A', 'A')">A. 1.8×10⁶ N/C</div>
+          <div class="quiz-option" onclick="selectOption(this, 'A', 'B')">B. 1.8×10⁵ N/C</div>
+          <div class="quiz-option" onclick="selectOption(this, 'A', 'C')">C. 9×10⁵ N/C</div>
+          <div class="quiz-option" onclick="selectOption(this, 'A', 'D')">D. 9×10⁶ N/C</div>
+        </div>
+        <button class="quiz-show-btn" onclick="toggleExplanation(this)">查看解析</button>
+        <div class="quiz-explanation">
+          <h4>详细解析：</h4>
+          <pre>
+解析：
+点电荷电场强度公式：E = kQ/r²
+
+已知：
+k = 9×10⁹ N·m²/C²
+Q = 2×10⁻⁶ C
+r = 0.1 m = 10⁻¹ m
+
+E = (9×10⁹ × 2×10⁻⁶) / (10⁻¹)²
+  = (18×10³) / (10⁻²)
+  = 18×10³ × 10²
+  = 18×10⁵
+  = 1.8×10⁶ N/C
+
+答案：A. 1.8×10⁶ N/C
+          </pre>
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <span class="quiz-q-num">第 4 题</span>
+        <div class="quiz-q-text">无限长直导线电流I=10A，距离r=0.02m处的磁感应强度B=?（μ₀=4π×10⁻⁷）</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="selectOption(this, 'A', 'A')">A. 10⁻⁴ T</div>
+          <div class="quiz-option" onclick="selectOption(this, 'A', 'B')">B. 2×10⁻⁴ T</div>
+          <div class="quiz-option" onclick="selectOption(this, 'A', 'C')">C. 10⁻⁵ T</div>
+          <div class="quiz-option" onclick="selectOption(this, 'A', 'D')">D. 5×10⁻⁵ T</div>
+        </div>
+        <button class="quiz-show-btn" onclick="toggleExplanation(this)">查看解析</button>
+        <div class="quiz-explanation">
+          <h4>详细解析：</h4>
+          <pre>
+解析：
+无限长直导线磁场公式：B = μ₀I/(2πr)
+
+已知：
+μ₀ = 4π×10⁻⁷ T·m/A
+I = 10 A
+r = 0.02 m = 2×10⁻² m
+
+B = (4π×10⁻⁷ × 10) / (2π × 2×10⁻²)
+  = (4π×10⁻⁶) / (4π×10⁻²)
+  = 10⁻⁶ / 10⁻²
+  = 10⁻⁴ T
+
+答案：A. 10⁻⁴ T
+          </pre>
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <span class="quiz-q-num">第 5 题</span>
+        <div class="quiz-q-text">圆盘绕中心轴转动，转动惯量I=(1/2)MR²，M=2kg，R=0.5m，则I=?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="selectOption(this, 'A', 'A')">A. 0.25 kg·m²</div>
+          <div class="quiz-option" onclick="selectOption(this, 'A', 'B')">B. 0.5 kg·m²</div>
+          <div class="quiz-option" onclick="selectOption(this, 'A', 'C')">C. 1 kg·m²</div>
+          <div class="quiz-option" onclick="selectOption(this, 'A', 'D')">D. 0.125 kg·m²</div>
+        </div>
+        <button class="quiz-show-btn" onclick="toggleExplanation(this)">查看解析</button>
+        <div class="quiz-explanation">
+          <h4>详细解析：</h4>
+          <pre>
+解析：
+圆盘转动惯量公式：I = (1/2)MR²
+
+已知：M = 2kg, R = 0.5m
+
+I = (1/2) × 2 × (0.5)²
+  = 1 × 0.25
+  = 0.25 kg·m²
+
+答案：A. 0.25 kg·m²
+          </pre>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<a href="#" class="back-to-top" title="回到顶部">↑</a>
+
+</div>
+
+<script>
+// ═══════════ PROGRESS TRACKER ═══════════
+const PROGRESS_KEY = 'review-progress-v1';
+
+// Collect all checkpoint targets: h2 in .section-heading and h3 in .sub-heading (Parts 1-5 only)
+function getCheckpointTargets() {
+  const targets = [];
+  // h2: section headings (高等数学, 线性代数, etc. in parts 1-5)
+  document.querySelectorAll('#part1 .section-heading h2, #part2 .section-heading h2, #part3 .section-heading h2, #part4 .section-heading h2, #part5 .section-heading h2').forEach((h2, i) => {
+    const section = h2.closest('section');
+    targets.push({ el: h2, id: section ? section.id : 'h2-' + i, label: h2.textContent.trim() });
+  });
+  // h3: chapter headings (极限理论, 导数与微分, etc.)
+  document.querySelectorAll('#part1 .sub-heading h3, #part2 .sub-heading h3, #part3 .sub-heading h3, #part4 .sub-heading h3, #part5 .sub-heading h3').forEach((h3, i) => {
+    const parent = h3.closest('[id]');
+    targets.push({ el: h3, id: parent ? parent.id : 'h3-' + i, label: h3.textContent.trim() });
+  });
+  return targets;
+}
+
+function loadProgress() {
+  try {
+    return JSON.parse(localStorage.getItem(PROGRESS_KEY)) || {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveProgress(progress) {
+  localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress));
+}
+
+function updateProgressUI() {
+  const targets = getCheckpointTargets();
+  const progress = loadProgress();
+  const total = targets.length;
+  let done = 0;
+
+  targets.forEach(t => {
+    if (progress[t.id]) done++;
+    // Remove existing checkpoint badges for this target
+    const existing = t.el.querySelector('.checkpoint');
+    if (existing) existing.remove();
+    // Add fresh badge
+    const badge = document.createElement('span');
+    badge.className = 'checkpoint' + (progress[t.id] ? ' done' : '');
+    badge.textContent = progress[t.id] ? '✓' : '';
+    badge.title = progress[t.id] ? '已学完 — 点击取消' : '点击标记为已学完';
+    badge.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleCheckpoint(t.id);
+    });
+    t.el.appendChild(badge);
+  });
+
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+  const pctEl = document.getElementById('progress-pct');
+  const fillEl = document.getElementById('progress-fill');
+  if (pctEl) pctEl.textContent = pct + '%';
+  if (fillEl) fillEl.style.width = pct + '%';
+}
+
+function toggleCheckpoint(id) {
+  const progress = loadProgress();
+  if (progress[id]) {
+    delete progress[id];
+  } else {
+    progress[id] = Date.now();
+  }
+  saveProgress(progress);
+  updateProgressUI();
+}
+
+function resetProgress() {
+  if (confirm('确定要重置所有学习进度吗？此操作不可撤销。')) {
+    localStorage.removeItem(PROGRESS_KEY);
+    updateProgressUI();
+  }
+}
+
+// Initialize progress on page load
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', updateProgressUI);
+} else {
+  updateProgressUI();
+}
+
+// ── Sidebar smooth scroll + mobile close ──
+document.querySelectorAll('.sidebar a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    // Close mobile sidebar after navigation
+    closeSidebar();
+  });
+});
+
+// ── Mobile hamburger menu ──
+const hamburger = document.getElementById('hamburger');
+const sidebar = document.querySelector('.sidebar');
+const overlay = document.getElementById('sidebar-overlay');
+
+function openSidebar() {
+  hamburger.classList.add('open');
+  sidebar.classList.add('open');
+  overlay.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeSidebar() {
+  hamburger.classList.remove('open');
+  sidebar.classList.remove('open');
+  overlay.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+hamburger.addEventListener('click', () => {
+  if (sidebar.classList.contains('open')) {
+    closeSidebar();
+  } else {
+    openSidebar();
+  }
+});
+
+overlay.addEventListener('click', closeSidebar);
+
+// Close sidebar on Escape key
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && sidebar.classList.contains('open')) {
+    closeSidebar();
+  }
+});
+
+// ── Scroll animations ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.card, .formula-block, .section-heading, .sub-heading, .timeline-item, .schedule-card, .quiz-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.6s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1)';
+  observer.observe(el);
+});
+
+// ── Active sidebar link highlighting ──
+const sidebarLinks = document.querySelectorAll('.sidebar a[href^="#"]');
+const sections = [...sidebarLinks].map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+
+const highlightNav = () => {
+  let current = sections[0];
+  sections.forEach(section => {
+    if (section.getBoundingClientRect().top <= 120) current = section;
+  });
+  sidebarLinks.forEach(a => {
+    a.style.fontWeight = a.getAttribute('href') === '#' + current.id ? '700' : '';
+  });
+};
+
+window.addEventListener('scroll', highlightNav, { passive: true });
+
+// ═══════════ QUIZ LOGIC ═══════════
+
+let totalQuestions = 0;
+let answeredQuestions = 0;
+let correctAnswers = 0;
+
+function calculateTotal() {
+  totalQuestions = document.querySelectorAll('.quiz-card').length;
+  document.getElementById('total-questions').textContent = totalQuestions;
+}
+
+function updateStats() {
+  document.getElementById('answered-questions').textContent = answeredQuestions;
+  const rate = answeredQuestions > 0 ? Math.round((correctAnswers / answeredQuestions) * 100) : 0;
+  document.getElementById('correct-rate').textContent = rate + '%';
+}
+
+function showSubject(subject) {
+  document.querySelectorAll('.quiz-subject').forEach(section => {
+    section.classList.remove('active');
+  });
+  const el = document.getElementById('quiz-' + subject);
+  if (el) el.classList.add('active');
+
+  document.querySelectorAll('.quiz-tab-btn').forEach(btn => {
+    btn.classList.remove('active');
+  });
+  if (event && event.target) event.target.classList.add('active');
+}
+
+function selectOption(element, correctAnswer, selectedAnswer) {
+  const card = element.closest('.quiz-card');
+  const options = card.querySelectorAll('.quiz-option');
+
+  if (card.dataset.answered === 'true') return;
+
+  card.dataset.answered = 'true';
+  answeredQuestions++;
+
+  options.forEach(opt => {
+    opt.classList.remove('selected');
+    opt.classList.add('disabled');
+  });
+
+  element.classList.add('selected');
+
+  options.forEach(opt => {
+    const optionLetter = opt.textContent.trim()[0];
+    if (optionLetter === correctAnswer) {
+      opt.classList.add('correct');
+    }
+  });
+
+  if (selectedAnswer !== correctAnswer) {
+    element.classList.add('wrong');
+  } else {
+    correctAnswers++;
+  }
+
+  const explanation = card.querySelector('.quiz-explanation');
+  explanation.classList.add('show');
+
+  updateStats();
+}
+
+function toggleExplanation(button) {
+  const explanation = button.nextElementSibling;
+  explanation.classList.toggle('show');
+
+  if (explanation.classList.contains('show')) {
+    button.textContent = '隐藏解析';
+  } else {
+    button.textContent = '查看解析';
+  }
+}
+
+window.onload = function() {
+  calculateTotal();
+};
+</script>
+
+</body>
+</html>
